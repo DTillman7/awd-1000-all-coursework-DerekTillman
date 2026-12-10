@@ -38,5 +38,30 @@ function generateCustomerList() {
       customerItem.textContent = customers[i];     
       customerList.appendChild(customerItem);
    }
+   addButton.onclick = function() {
+   customers.push(customerName.value);
+   generateCustomerList();
+   status.textContent = customerName.value + " add to the end of the queue.";      
 }
-
+   searchButton.onclick = function() {
+      let place = customers.indexOf(customerName.value);
+      if (place === 0) {
+         status.textContent = customerName.value + " is not found in the queue.";
+} else {
+         status.textContent = customerName.value + " found in position " + (place + 1) + " of the queue.";
+      }
+   }
+   removeButton.onclick = function() {
+      let index = customers.indexOf(customerName.value);
+      if (index !== -1) {
+         customers.splice(index, 1);
+         generateCustomerList();
+         status.textContent = customerName.value + " is not found in the queue.";
+      }
+   }
+   topButton.onclick = function() {
+      let topCustomer = customers.shift();
+      document.getElementById("status").textContent = topCustomer + " from the queue";
+      generateCustomerList();
+   }
+}
